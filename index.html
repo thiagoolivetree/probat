@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Projeto Batismo</title>
+<meta name="claude:search" content="Aplicativo pessoal para celular de acompanhamento espiritual: rotina diária, estudo bíblico, reuniões, ministério, qualidades cristãs, etapas de preparação, progresso e diário. Tema escuro e claro, visual de biblioteca bíblica. Dados salvos no aparelho, com backup.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#65378c">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);--background:#f6f3f9;--surface:#fff;--surface-2:#ece6f2;--text:#201b2b;--text-2:#6a6475;--primary:#65378c;--primary-light:#e9def3;--border:#e4dcec;--bg:var(--background);--s1:var(--surface);--s2:var(--surface-2);--tx:var(--text);--mu:var(--text-2);--ac:var(--primary);--ln:var(--border);--r:12px;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--background:#121014;--surface:#1c1920;--surface-2:#27232d;--text:#efecf4;--text-2:#a39dae;--primary:#b793df;--primary-light:#33283f;--border:#2c2833;color-scheme:dark}}
+:root[data-theme=dark]{--background:#121014;--surface:#1c1920;--surface-2:#27232d;--text:#efecf4;--text-2:#a39dae;--primary:#b793df;--primary-light:#33283f;--border:#2c2833;color-scheme:dark}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
+main{max-width:640px;margin:0 auto;padding:0 16px 24px}
+h1{font:600 24px/1.25 Georgia,"Times New Roman",serif;margin:20px 0 4px}
+h2{font:600 17px/1.3 "Segoe UI",Roboto,Arial,sans-serif;margin:20px 0 8px}
+.serif,.quote{font-family:Georgia,"Times New Roman",serif}
+p{margin:6px 0}.mu,small{color:var(--mu)}.ac{color:var(--ac);font-size:13px}
+.card{background:var(--s1);border:1px solid var(--ln);border-radius:6px;padding:14px;margin:12px 0}
+.verse h2{font:600 20px/1.3 Georgia,serif;margin:6px 0}.verse p{font:18px/1.6 Georgia,serif}
+.quote{font-style:italic;color:var(--mu);text-align:center;margin:28px 8px;line-height:1.6}
+.btn,button,.lnk{font:inherit;cursor:pointer}
+.btn,.pri,form.add button{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:6px;border:1px solid var(--ac);background:transparent;color:var(--ac);text-decoration:none;font-weight:600;width:100%}
+.pri{background:var(--ac);color:var(--bg)}
+.lnk{background:none;border:0;color:var(--ac);padding:8px 0;min-height:36px;text-decoration:none;display:inline-block}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:12px 0}
+.list{background:var(--s1);border:1px solid var(--ln);border-radius:6px}
+.row{display:flex;align-items:center;gap:12px;min-height:52px;padding:6px 14px;border-bottom:1px solid var(--ln);text-decoration:none;color:var(--tx)}
+.row:last-child{border-bottom:0}.row span{flex:1}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--ac);flex:none}
+input,textarea,select{font:inherit;width:100%;background:var(--bg);color:var(--tx);border:1px solid var(--ln);border-radius:6px;padding:10px}
+textarea{resize:vertical}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+label.f{display:block;margin-bottom:10px;font-size:14px;color:var(--mu)}label.f>*{margin-top:4px;color:var(--tx)}
+form.add{display:flex;gap:8px;margin:12px 0}form.add button{width:auto}
+.wk,.wk2{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:12px 0}
+.wk button{background:var(--s1);border:1px solid var(--ln);color:var(--tx);border-radius:6px;padding:6px 0;display:flex;flex-direction:column;align-items:center;min-height:62px}
+.wk button.on{border-color:var(--ac)}.wk small{font-size:12px}
+.wk2>div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.dot{display:block;width:10px;height:10px;border-radius:50%;border:1px solid var(--mu);margin-top:3px}.dot.on,i.dot:not(:empty){}
+.dot.on{background:var(--ac);border-color:var(--ac)}
+.wk i.dot{background:transparent}.wk i.dot.full{background:var(--ac);border-color:var(--ac)}
+.back{color:var(--ac);text-decoration:none;display:inline-block;padding:14px 0 0}
+.empty{color:var(--mu);text-align:center;padding:24px 8px;border:1px dashed var(--ln);border-radius:6px}
+.ch{width:100%;height:auto;display:block}
+details.card summary{cursor:pointer;font-weight:600;min-height:28px}
+details.card textarea{margin-top:10px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--s1);border-top:1px solid var(--ln);padding-bottom:env(safe-area-inset-bottom,0px);z-index:5}
+nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;font-size:12px;color:var(--mu);text-decoration:none;min-height:56px}
+nav a.on{color:var(--ac)}nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.seg button{min-height:44px;border-radius:6px;border:1px solid var(--ln);background:var(--s1);color:var(--tx)}.seg button.on{border-color:var(--ac);color:var(--ac);font-weight:600}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--tx);color:var(--bg);padding:10px 16px;border-radius:6px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90%}
+#toast.on{opacity:1}
+.bar{display:flex;align-items:center;gap:10px;margin:8px 0}.bar i{display:block;height:10px;background:var(--ac);border-radius:2px;min-width:2px}
+.card,.list{border-radius:var(--r)}.btn,.pri,form.add button,.seg button{border-radius:10px}
+.hero{background:var(--primary-light);border-color:transparent}
+.verse{border-left:4px solid var(--ac)}
+.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none;color:var(--ac)}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}
+.quick a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 2px;background:var(--s1);border:1px solid var(--ln);border-radius:var(--r);color:var(--tx);text-decoration:none;font-size:12px;text-align:center;min-height:76px}
+.quick a:active,.btn:active,.pri:active,a.row:active,.wk button:active,.seg button:active,a.card:active{transform:scale(.97);background:var(--primary-light)}
+button:disabled{opacity:.45;cursor:not-allowed}
+.segs{display:flex;gap:4px;margin:10px 0}.segs i{flex:1;height:6px;border-radius:3px;background:var(--s2)}.segs i.on{background:var(--ac)}
+.row.done label{color:var(--mu)}.row input:checked{animation:pop .25s}
+@keyframes pop{50%{transform:scale(1.3)}}
+#app{animation:fade .18s ease-out}@keyframes fade{from{opacity:0;transform:translateY(4px)}}
+.wk button.on{background:var(--primary-light);border-color:var(--ac)}.wk button.today b{color:var(--ac)}
+.step{position:relative;margin-left:12px;padding-left:20px;border-left:2px solid var(--ln)}
+.step:before{content:attr(data-n);position:absolute;left:-13px;top:14px;width:24px;height:24px;border-radius:50%;background:var(--s1);border:2px solid var(--ln);font-size:12px;display:grid;place-items:center;color:var(--mu)}
+.step.cur{border-left-color:var(--ac)}.step.cur:before{background:var(--ac);border-color:var(--ac);color:var(--bg)}
+.chip{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;background:var(--primary-light);color:var(--ac);margin-bottom:6px}
+.lb{display:block;font-size:12px;color:var(--ac);margin-top:8px}
+details[open]>:not(summary){animation:fade .2s ease-out}
+details.card>summary{list-style:none;display:flex;justify-content:space-between}details.card>summary::-webkit-details-marker{display:none}details.card>summary::after{content:'+';color:var(--ac)}details[open].card>summary::after{content:'–'}
+nav a.on svg{width:56px;height:32px;padding:4px 16px;background:var(--primary-light);border-radius:16px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tiles .card{margin:0;text-decoration:none;color:var(--tx)}.num{font:600 26px Georgia,serif}
+@media(prefers-reduced-motion:reduce){*,*:before{transition:none!important;animation:none!important}}
+</style></head><body>
+<main id="app"></main>
+<nav aria-label="Principal">
+<a href="#inicio" data-k="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Início</a>
+<a href="#rotina" data-k="rotina"><svg viewBox="0 0 24 24"><path d="M4 12l5 5L20 6"/></svg>Rotina</a>
+<a href="#estudo" data-k="estudo"><svg viewBox="0 0 24 24"><path d="M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z"/></svg>Estudo</a>
+<a href="#progresso" data-k="progresso"><svg viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20v-5"/></svg>Progresso</a>
+<a href="#mais" data-k="mais"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Mais</a>
+</nav>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const K='pb:v1';let canSave=true;
+const def={name:'Tiago',theme:'auto',etapa:0,acts:[{id:'texto',n:'Texto diário'},{id:'biblia',n:'Leitura da Bíblia'},{id:'oracao',n:'Oração'},{id:'med',n:'Meditação sobre o que aprendi'},{id:'reuniao',n:'Preparação para reuniões'},{id:'estudo',n:'Estudo pessoal'}],done:{},items:{estudo:[],reunioes:[],ministerio:[],diario:[]},qual:{},etapas:{}};
+let S;
+function load(){try{const r=localStorage.getItem(K);S=Object.assign(structuredClone(def),r?JSON.parse(r):{});S.items=Object.assign(structuredClone(def.items),S.items)}catch(e){S=structuredClone(def);canSave=false;setTimeout(()=>toast('Não consegui ler seus dados salvos. Nada será sobrescrito.'),300)}}
+function save(){if(!canSave)return;try{const o=localStorage.getItem(K);if(o)localStorage.setItem(K+':prev',o);localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Não foi possível salvar neste navegador. Faça um backup.')}}
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2600)}
+const DN=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+const dk=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const fmt=d=>d.toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'});
+const wk=(d=new Date())=>{const x=new Date(d);x.setHours(12);x.setDate(x.getDate()-(x.getDay()+6)%7);return[...Array(7)].map((_,i)=>{const y=new Date(x);y.setDate(x.getDate()+i);return y})};
+const cnt=d=>(S.done[dk(d)]||[]).length;
+const sauda=()=>{const h=new Date().getHours();return h<12?'Bom dia':h<18?'Boa tarde':'Boa noite'};
+const head=(t,b)=>(b?'<a class=back href="#mais">‹ Mais</a>':'')+'<h1>'+t+'</h1>';
+const L={bib:'https://www.jw.org/pt/biblioteca/biblia/',lib:'https://www.jw.org/pt/biblioteca',org:'https://www.jw.org/pt.htm',app:'https://www.jw.org/pt/biblioteca/jw-library/',play:'https://play.google.com/store/apps/details?id=org.jw.jwlibrary.mobile'};
+const VS=[['Salmo 1:2, 3','Quem encontra prazer na Palavra de Jeová e a lê dia e noite é como uma árvore plantada junto a águas: dá fruto no tempo certo.'],['Tiago 4:8','Aproxime-se de Deus, e ele se aproximará de você.'],['Filipenses 4:6, 7','Em vez de ficar ansioso, leve tudo a Deus em oração; a paz dele guarda o coração e a mente.'],['Provérbios 3:5, 6','Confie em Jeová de todo o coração, sem se apoiar só no próprio entendimento, e ele endireitará suas veredas.'],['Isaías 41:10','Não tenha medo: Jeová está com você e vai fortalecê-lo e ajudá-lo.'],['Hebreus 10:24, 25','Pense em como incentivar uns aos outros ao amor e às boas obras, sem deixar de se reunir.'],['Salmo 119:105','A Palavra de Deus é como uma lâmpada para os pés e uma luz para a vereda.']];
+const Q=[['Amor a Jeová','Mateus 22:37'],['Fé','Hebreus 11:6'],['Paciência','Tiago 5:7, 8'],['Autocontrole','Gálatas 5:22, 23'],['Humildade','Miqueias 6:8'],['Amor ao próximo','1 João 4:7'],['Maturidade espiritual','Hebreus 5:14'],['Boa conduta cristã','1 Pedro 2:12']];
+const E=[['Fortalecimento espiritual',['Manter uma rotina de leitura da Bíblia no meu ritmo','Frequentar as reuniões com regularidade','Orar a Jeová com sinceridade']],['Desenvolvimento espiritual',['Estudar com o instrutor regularmente','Preparar e comentar nas reuniões','Retomar a pregação aos poucos']],['Preparação para o batismo',['Refletir sobre meus motivos pessoais','Esclarecer minhas dúvidas com o instrutor','Conversar com os anciãos quando eu sentir que é o momento']]];
+const IC={home:'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',check:'M4 12l5 5L20 6',book:'M4 5h6a2 2 0 012 2v12a2 2 0 00-2-2H4zM20 5h-6a2 2 0 00-2 2v12a2 2 0 012-2h6z',chart:'M5 20v-8M12 20V5M19 20v-5',menu:'M4 6h16M4 12h16M4 18h16',users:'M9 11a3 3 0 100-6 3 3 0 000 6zM3 20c0-3 3-5 6-5s6 2 6 5M17 8a2.5 2.5 0 010 5M18 15c2 .5 3 2 3 4',mega:'M3 10v4h4l7 4V6l-7 4zM18 9a4 4 0 010 6',heart:'M12 20s-8-5-8-11a4.5 4.5 0 018-2.5A4.5 4.5 0 0120 9c0 6-8 11-8 11z',flag:'M5 21V4M5 4h11l-2 4 2 4H5',pen:'M4 20l1-4L16 5l3 3L8 19zM14 7l3 3',gear:'M12 15a3 3 0 100-6 3 3 0 000 6zM12 3v3M12 18v3M3 12h3M18 12h3',sun:'M12 16a4 4 0 100-8 4 4 0 000 8zM12 2v2M12 20v2M2 12h2M20 12h2',chev:'M9 6l6 6-6 6'};
+const ic=n=>`<svg class=ic viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[n]||IC.check}"/></svg>`;
+const AI={texto:'sun',biblia:'book',oracao:'heart',med:'pen',reuniao:'users',estudo:'book'};
+const ED=['Construir a base: rotina de leitura, reuniões e oração, no seu ritmo.','Aprofundar o estudo, participar mais e retomar a pregação aos poucos.','Refletir sobre seus motivos e esclarecer dúvidas antes de decidir.'];
+let sd=dk(new Date());
+const V={};
+V.inicio=()=>{const t=new Date(),v=VS[Math.floor(t/864e5)%VS.length],w=wk(),on=S.acts.filter(a=>!a.off),td=dk(t),ds=S.done[td]||[],n=on.filter(a=>ds.includes(a.id)).length,e=S.etapa||0;
+return `<header style="margin-top:20px"><small class=mu>${fmt(t)}</small><h1 style="margin-top:2px">${sauda()}, ${esc(S.name)}</h1></header>
+<section class="card verse"><span class=chip>Texto em destaque</span><h2 class=serif style="margin:0 0 6px">${v[0]}</h2><p class=serif style="font-size:18px;line-height:1.6">${v[1]}</p><small class=mu>Resumo em palavras próprias</small><div><a class=lnk target=_blank rel=noopener href="${L.bib}">Ler a Bíblia no JW.org</a></div></section>
+<section class="card hero"><div style="display:flex;justify-content:space-between;align-items:baseline"><h2 style="margin:0">Hoje</h2><small class=mu>${n} de ${on.length} marcadas</small></div><div class=segs aria-hidden=true>${on.map(a=>`<i class="${ds.includes(a.id)?'on':''}"></i>`).join('')}</div><p class=mu style="margin:0 0 10px">${on.length-n?(on.length-n)+' ainda sem marcação.':'Tudo marcado por hoje.'}</p><a class=pri href="#rotina" onclick="sd='${td}'">Abrir minha rotina</a></section>
+<h2>Semana</h2><div class=wk>${w.map(d=>{const k=dk(d);return`<button class="${k===td?'today on':''}" onclick="sd='${k}';location.hash='rotina'" aria-label="Rotina de ${fmt(d)}"><small>${DN[d.getDay()]}</small><b>${d.getDate()}</b><i class="dot ${cnt(d)?'full':''}"></i></button>`}).join('')}</div>
+<section class=card><span class=chip>Etapa atual</span><h2 style="margin:0">${E[e][0]}</h2><p class=mu>${ED[e]}</p><a class=lnk href="#etapas">Objetivos e reflexões</a></section>
+<h2>Atalhos</h2><div class=quick>${[['rotina','check','Rotina'],['estudo','book','Estudo'],['reunioes','users','Reuniões'],['ministerio','mega','Ministério'],['qualidades','heart','Qualidades'],['diario','pen','Diário'],['etapas','flag','Etapas'],['progresso','chart','Progresso']].map(([k,i,n])=>`<a href="#${k}">${ic(i)}${n}</a>`).join('')}</div>
+<p class=quote>“Não é apenas chegar ao batismo, é estar verdadeiramente preparado para essa decisão.”</p>
+<p class=mu style="font-size:13px;text-align:center">Projeto pessoal, não oficial e sem vínculo institucional com as Testemunhas de Jeová.</p>`};
+V.rotina=()=>{const d=new Date(sd+'T12:00'),td=dk(new Date()),ds=S.done[sd]||[],on=S.acts.filter(a=>!a.off),off=S.acts.filter(a=>a.off),n=on.filter(a=>ds.includes(a.id)).length;
+return head('Minha rotina')+`<div style="display:flex;align-items:center;gap:8px"><button class=lnk aria-label="Semana anterior" onclick="shift(-7)">‹</button><p class=mu style="flex:1;text-align:center;margin:0">${fmt(d)}</p><button class=lnk aria-label="Próxima semana" onclick="shift(7)">›</button></div>
+<div class=wk>${wk(d).map(x=>{const k=dk(x);return`<button class="${k===sd?'on':''} ${k===td?'today':''}" aria-pressed="${k===sd}" onclick="pick('${k}')"><small>${DN[x.getDay()]}</small><b>${x.getDate()}</b><i class="dot ${cnt(x)?'full':''}"></i></button>`}).join('')}</div>
+<div style="display:flex;justify-content:space-between;align-items:center;min-height:36px"><small class=mu>${n} de ${on.length} marcadas${sd===td?' (hoje)':''}</small>${sd!==td?`<button class=lnk onclick="pick('${td}')">Ir para hoje</button>`:''}</div>
+<div class=list>${on.map(a=>`<div class="row ${ds.includes(a.id)?'done':''}">${ic(AI[a.id]||'pen')}<input type=checkbox id="c${a.id}" ${ds.includes(a.id)?'checked':''} onchange="tg('${a.id}')"><label for="c${a.id}" style="flex:1">${esc(a.n)}</label><button class=lnk aria-label="Arquivar ${esc(a.n)}" onclick="arch('${a.id}',1)">Arquivar</button></div>`).join('')||'<p class=empty>Nenhuma atividade ativa. Adicione uma abaixo.</p>'}</div>
+<form class=add onsubmit="addAct(event)"><input id=na placeholder="Nova atividade" maxlength=60 aria-label="Nova atividade"><button>Adicionar</button></form>
+${off.length?`<details class=card><summary>Arquivadas (${off.length})</summary><div style="margin-top:8px">${off.map(a=>`<div class=row style="padding-left:0"><span class=mu>${esc(a.n)}</span><button class=lnk onclick="arch('${a.id}',0)">Restaurar</button></div>`).join('')}</div></details>`:''}
+<p class=mu style="font-size:13px">Dias sem registro não contam contra você. Arquivar preserva o histórico.</p>`};
+function pick(k){sd=k;render(1)}
+function shift(n){const d=new Date(sd+'T12:00');d.setDate(d.getDate()+n);sd=dk(d);render(1)}
+function tg(id){const a=S.done[sd]||[],had=a.includes(id);S.done[sd]=had?a.filter(x=>x!==id):[...a,id];save();render(1);if(!had)toast('Registrado')}
+function arch(id,f){const a=S.acts.find(x=>x.id===id);if(a){a.off=!!f;save();render(1)}}
+function addAct(e){e.preventDefault();const n=$('#na').value.trim();if(!n)return toast('Escreva o nome da atividade');S.acts.push({id:'a'+Date.now(),n});save();render(1);toast('Atividade adicionada')}
+let ed=null;
+function lista(key,title,fields,empty,intro,back){const E0=ed&&ed.k===key?S.items[key].find(x=>x.id===ed.id):null,val=n=>esc(E0?E0[n]:'');
+return (title?head(title,back):'')+(intro?`<p class=mu>${intro}</p>`:'')+`<details class=card id=fm ${E0||!S.items[key].length?'open':''}><summary>${E0?'Editar registro':'Novo registro'}</summary><form onsubmit="addIt(event,'${key}')" style="margin-top:12px">${fields.map(([n,l,t])=>`<label class=f>${l}${t==='ta'?`<textarea name=${n} rows=3>${val(n)}</textarea>`:t==='date'?`<input type=date name=${n} value="${E0?val(n):dk(new Date())}">`:t&&t.startsWith('sel:')?`<select name=${n}>${t.slice(4).split('|').map(o=>`<option ${E0&&E0[n]===o?'selected':''}>${o}</option>`).join('')}</select>`:`<input name=${n} value="${val(n)}">`}</label>`).join('')}<button class=pri>${E0?'Salvar alterações':'Salvar registro'}</button>${E0?'<button type=button class=lnk onclick="ed=null;render(1)">Cancelar edição</button>':''}</form></details>
+<h2>Histórico</h2>${S.items[key].length?S.items[key].map(it=>`<article class=card><span class=chip>${fmt(new Date(it.dt?it.dt+'T12:00':it.d))}</span>${fields.map(([n,l])=>it[n]&&n!=='dt'?`<span class=lb>${l}</span><p style="margin:2px 0;white-space:pre-wrap">${esc(it[n])}</p>`:'').join('')}<div><button class=lnk onclick="ed={k:'${key}',id:${it.id}};render();$('#fm').scrollIntoView()">Editar</button> <button class=lnk onclick="del('${key}',${it.id},this)">Excluir</button></div></article>`).join(''):`<p class=empty>${empty}</p>`}`}
+function addIt(e,key){e.preventDefault();const f=new FormData(e.target),o={};let any=0;for(const[k,v]of f.entries()){o[k]=String(v).trim();const el=e.target.elements[k];if(o[k]&&el.tagName!=='SELECT'&&el.type!=='date')any=1}if(!any)return toast('Escreva algo antes de salvar');const x=ed&&ed.k===key?S.items[key].find(i=>i.id===ed.id):null;if(x)Object.assign(x,o);else S.items[key].unshift(Object.assign({id:Date.now(),d:new Date().toISOString()},o));ed=null;save();render(1);toast(x?'Alterações salvas':'Registro salvo')}
+function del(key,id,b){if(!b.dataset.a){b.dataset.a=1;b.textContent='Toque de novo para excluir';setTimeout(()=>{b.dataset.a='';b.textContent='Excluir'},3000);return}S.items[key]=S.items[key].filter(x=>x.id!==id);save();render(1);toast('Registro excluído')}
+V.estudo=()=>head('Estudo bíblico')+`<h2 style="margin-top:8px">Recursos oficiais</h2><div class=list>${[[L.bib,'Ler a Bíblia (JW.org)','book'],[L.lib,'Biblioteca de publicações','menu'],[L.org,'Página inicial do JW.org','home'],[L.app,'Sobre o JW Library','gear'],[L.play,'JW Library na Google Play','mega']].map(([u,n,i])=>`<a class=row target=_blank rel=noopener href="${u}">${ic(i)}<span>${n}</span>${ic('chev')}</a>`).join('')}</div><p class=mu style="font-size:13px">Os links abrem as páginas oficiais. Em alguns aparelhos Android, o sistema pode oferecer abrir no JW Library se ele estiver instalado.</p><h2>Meus estudos</h2>`+lista('estudo','',[['t','Assunto estudado'],['a','O que aprendi','ta'],['d','Dúvidas para esclarecer','ta'],['x','Textos bíblicos relacionados']],'Nenhum estudo registrado ainda. Toque em Novo registro para começar.');
+V.reunioes=()=>lista('reunioes','Reuniões',[['dt','Data da reunião','date'],['t','Reunião','sel:Estudo de A Sentinela|Reunião do meio de semana'],['p','Frequência','sel:Presente|Ausente'],['pr','Preparação','sel:Preparei|Preparei em parte|Ainda não preparei'],['n','Comentários, dúvidas e anotações','ta']],'Nenhuma reunião registrada ainda.','Registre frequência, preparação e comentários.',1);
+V.ministerio=()=>lista('ministerio','Ministério',[['t','Assunto ou conversa'],['x','Textos que quero usar'],['o','Objetivo pessoal'],['n','Anotações','ta']],'Nenhum registro ainda. No seu ritmo, sem pressa.','Um espaço para preparar e anotar, sem cobrança.',1);
+V.diario=()=>lista('diario','Diário espiritual',[['t','Título (opcional)'],['n','O que aprendi sobre Jeová, como aplicar, dificuldades e orações','ta']],'Seu diário está vazio. Escreva a primeira reflexão.','Privado: fica salvo só neste aparelho.',1);
+V.qualidades=()=>head('Qualidades cristãs',1)+Q.map(([n,r])=>`<details class=card><summary>${n}</summary><span class=chip style="margin-top:8px">${r}</span><textarea rows=4 aria-label="Reflexões sobre ${n}" placeholder="Reflexões, anotações e objetivos" oninput="S.qual['${n}']=this.value;save()">${esc(S.qual[n]||'')}</textarea></details>`).join('');
+V.etapas=()=>head('Etapas da preparação',1)+'<p class=mu>Uma ferramenta de reflexão, sem pontuação nem prazo. Siga no seu ritmo.</p>'+E.map((e,i)=>`<section class="step ${S.etapa===i?'cur':''}" data-n="${i+1}"><div class=card style="margin-top:0">${S.etapa===i?'<span class=chip>Etapa atual</span>':''}<h2 style="margin:0">${e[0]}</h2><p class=mu>${ED[i]}</p>${e[1].map((o,j)=>`<div class=row style="border:0;padding:4px 0"><input type=checkbox id="e${i}${j}" ${S.etapas[i+'-'+j]?'checked':''} onchange="S.etapas['${i}-${j}']=this.checked;save()"><label for="e${i}${j}" style="flex:1">${o}</label></div>`).join('')}<label class=f>Reflexões<textarea rows=3 oninput="S.etapas['r${i}']=this.value;save()">${esc(S.etapas['r'+i]||'')}</textarea></label>${S.etapa===i?'':`<button class=lnk onclick="S.etapa=${i};save();render(1)">Definir como etapa atual</button>`}</div></section>`).join('');
+const bars=(v,l,hl)=>{const m=Math.max(1,...v),s=272/v.length,w=Math.min(30,s-12);return`<svg class=ch viewBox="0 0 300 130" role="img" aria-label="Gráfico de barras: ${l.map((x,i)=>x+' '+v[i]).join(', ')}"><line x1="8" x2="292" y1="100" y2="100" stroke="var(--ln)"/>${v.map((x,i)=>{const h=x/m*72,cx=14+i*s+s/2;return`<rect x="${cx-w/2}" y="${100-h}" width="${w}" height="${h}" rx="4" fill="var(--ac)" opacity="${i===hl?1:.45}"/><text x="${cx}" y="118" text-anchor="middle" font-size="11" fill="var(--mu)">${l[i]}</text>${x?`<text x="${cx}" y="${95-h}" text-anchor="middle" font-size="11" fill="var(--tx)">${x}</text>`:''}`}).join('')}</svg>`};
+V.progresso=()=>{const w=wk(),sm=k=>{const d=new Date();d.setDate(d.getDate()-7*k);return wk(d).reduce((a,x)=>a+cnt(x),0)},ws=[3,2,1,0].map(sm),I=S.items;
+return head('Meu progresso')+`<div class=card><h2 style="margin-top:0">Atividades por dia</h2>${bars(w.map(cnt),w.map(d=>DN[d.getDay()]),(new Date().getDay()+6)%7)}<small class=mu>Cada barra mostra quantas atividades você marcou no dia. O dia de hoje está em destaque.</small></div>
+<div class=card><h2 style="margin-top:0">Últimas 4 semanas</h2>${bars(ws,['há 3','há 2','anterior','atual'],3)}<small class=mu>Cada barra é o total de marcações da semana. Esta semana: ${ws[3]}. Anterior: ${ws[2]}. São só contagens, sem nota.</small></div>
+<h2>Registros feitos</h2><div class=tiles>${[['estudo','book','Estudos',I.estudo],['reunioes','users','Reuniões',I.reunioes],['ministerio','mega','Ministério',I.ministerio],['diario','pen','Diário',I.diario]].map(([k,i,n,a])=>`<a class=card href="#${k}">${ic(i)}<div class=num>${a.length}</div><small class=mu>${n}</small></a>`).join('')}</div>`};
+V.mais=()=>head('Mais')+`<div class=list>${[['reunioes','users','Reuniões','Frequência, preparação e comentários'],['ministerio','mega','Ministério','Preparação, textos e anotações'],['qualidades','heart','Qualidades cristãs','Reflexões e objetivos pessoais'],['etapas','flag','Etapas da preparação','Objetivos e reflexões'],['diario','pen','Diário espiritual','Seu espaço privado'],['config','gear','Configurações','Tema, nome e backup']].map(([k,i,n,d])=>`<a class=row href="#${k}">${ic(i)}<span>${n}<br><small class=mu>${d}</small></span>${ic('chev')}</a>`).join('')}</div>`;
+V.config=()=>head('Configurações',1)+`<h2 style="margin-top:8px">Tema</h2><div class=seg>${[['auto','Do aparelho'],['light','Claro'],['dark','Escuro']].map(([k,n])=>`<button class="${S.theme===k?'on':''}" onclick="setTheme('${k}')">${n}</button>`).join('')}</div>
+<h2>Seu nome</h2><input value="${esc(S.name)}" maxlength=40 aria-label="Seu nome" onchange="S.name=this.value.trim()||'Tiago';save();toast('Nome salvo')">
+<h2>Backup</h2><p class=mu>Copie o texto abaixo e guarde em um lugar seguro. Para restaurar, cole um backup aqui e toque em Importar. O estado anterior fica guardado como cópia antes de ser substituído.</p>
+<textarea id=bk rows=6 aria-label="Texto do backup">${esc(JSON.stringify(S))}</textarea>
+<div class=grid2><button class=btn onclick="cp()">Copiar backup</button><button class=btn onclick="imp()">Importar do texto</button></div>
+<div class=grid2><button class=btn onclick="dl()">Baixar arquivo</button><label class=btn>Importar arquivo<input type=file accept=".json,application/json" hidden onchange="impf(this)"></label></div>
+<h2>Sobre</h2><p class=mu>Projeto Batismo é uma ferramenta pessoal de organização e reflexão. Não é um aplicativo oficial e não tem vínculo institucional com as Testemunhas de Jeová. Seus dados ficam salvos só neste navegador.</p>`;
+function setTheme(t){S.theme=t;save();applyTheme();render(1)}
+function applyTheme(){S.theme==='auto'?document.documentElement.removeAttribute('data-theme'):document.documentElement.dataset.theme=S.theme}
+function dl(){try{const u=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),a=document.createElement('a');a.href=u;a.download='projeto-batismo-backup-'+dk(new Date())+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);toast('Backup baixado')}catch(e){toast('Não foi possível baixar. Use Copiar backup.')}}
+function impf(i){const f=i.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$('#bk').value=r.result;imp()};r.onerror=()=>toast('Não consegui ler o arquivo');r.readAsText(f)}
+function cp(){const t=$('#bk');t.select();try{navigator.clipboard.writeText(t.value).then(()=>toast('Backup copiado'),()=>toast('Selecionado. Copie manualmente.'))}catch(e){toast('Selecionado. Copie manualmente.')}}
+function imp(){try{const o=JSON.parse($('#bk').value);if(!o||!Array.isArray(o.acts)||!o.items)throw 0;S=Object.assign(structuredClone(def),o);canSave=true;save();applyTheme();toast('Backup importado');render(1)}catch(e){toast('Texto de backup inválido. Nada foi alterado.')}}
+function render(keep){const h=(location.hash||'#inicio').slice(1),v=V[h]||V.inicio,y=scrollY;$('#app').innerHTML=v();const top=['inicio','rotina','estudo','progresso'].includes(h)?h:'mais';document.querySelectorAll('nav a').forEach(a=>{const on=a.dataset.k===top;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});scrollTo(0,keep?y:0)}
+addEventListener('hashchange',()=>render());
+load();applyTheme();render();
+if('serviceWorker' in navigator&&location.protocol==='https:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script></body></html>
